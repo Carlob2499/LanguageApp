@@ -189,3 +189,55 @@ Two independent reviews ran against PLAN.md and the Definition of done (one on c
 - Interactive prototype of all 15 screens (phone and desktop) published as an artifact for design review.
 - Palette moved from brown lacquer to a flat indigo-black ink ground (paper theme: cool washi). All card, shell and vignette gradients removed; gold stays the one accent. Welcome screen rebuilt as one centred column with labelled Learned, Missed and Mended tiles. New Typing setting (Romaji by default) shows live kana while you type a reading and adds romaji beside revealed readings.
 - Placement rebuilt as an adaptive test of real multiple-choice questions (what a word means, how it is read) drawn from the level packs, with at most 20 questions and an early stop once the answer is clear. A Bayesian estimate over how many levels are mastered picks each next question; a level meter slides as the estimate moves. The test fills the screen on desktop. Word lists load per level on demand instead of all five up front. Count-up figures, staggered mosaic and heatmap, page-change rise, and onboarding sounds added. vercel.json no longer sets cleanUrls, which had made every deep link 404 in production.
+
+### 2026-12-01 — 50/50 matched (20 kanji vs KANJIDIC2, 20 words vs JMdict, 10 sentences vs JMdict examples)
+- ok   kanji 米 (N3) on=ベイ/マイ/メエトル kun=こめ/よね meanings=rice; USA strokes=6
+- ok   kanji 路 (N3) on=ロ/ル kun=-じ/みち meanings=path; route strokes=13
+- ok   kanji 喫 (N2) on=キツ kun=の.む meanings=consume; eat strokes=12
+- ok   kanji 血 (N2) on=ケツ kun=ち meanings=blood strokes=6
+- ok   kanji 透 (N1) on=トウ kun=す.く/す.かす/す.ける meanings=transparent; permeate strokes=10
+- ok   kanji 耶 (N1) on=ヤ/ジャ kun=か meanings=question mark strokes=9
+- ok   kanji 面 (N3) on=メン/ベン kun=おも/おもて/つら meanings=mask; face strokes=9
+- ok   kanji 正 (N4) on=セイ/ショウ kun=ただ.しい/ただ.す/まさ meanings=correct; justice strokes=5
+- ok   kanji 善 (N1) on=ゼン kun=よ.い/い.い/よ.く meanings=virtuous; good strokes=12
+- ok   kanji 州 (N2) on=シュウ/ス kun=す meanings=state; province strokes=6
+- ok   kanji 凡 (N1) on=ボン/ハン kun=およ.そ/おうよ.そ/すべ.て meanings=commonplace; ordinary strokes=3
+- ok   kanji 算 (N2) on=サン kun=そろ meanings=calculate; divining strokes=14
+- ok   kanji 談 (N3) on=ダン kun= meanings=discuss; talk strokes=15
+- ok   kanji 綸 (N1) on=リン/カン kun=いと meanings=thread; silk cloth strokes=14
+- ok   kanji 衷 (N1) on=チュウ kun= meanings=inmost; heart strokes=9
+- ok   kanji 弊 (N1) on=ヘイ kun= meanings=abuse; evil strokes=15
+- ok   kanji 慧 (N1) on=ケイ/エ kun=さとい meanings=wise strokes=15
+- ok   kanji 葵 (N1) on=キ kun=あおい meanings=hollyhock strokes=12
+- ok   kanji 拡 (N1) on=カク/コウ kun=ひろ.がる/ひろ.げる/ひろ.める meanings=broaden; extend strokes=8
+- ok   kanji 唆 (N1) on=サ kun=そそ.る/そそのか.す meanings=tempt; seduce strokes=10
+- ok   vocab 1350750 (N1) こげ茶 こげちゃ = dark brown; olive brown
+- ok   vocab 1607260 (N5) 履く はく = to put on (lower-body clothing, e.g. pants, skirt, footwear); to wear
+- ok   vocab 1350730 (N2) 焦げる こげる = to burn; to scorch
+- ok   vocab 1357420 (N1) 織る おる = to weave
+- ok   vocab 1344930 (N5) 女 おんな = woman; female
+- ok   vocab 1185510 (N2) 下水 げすい = drainage; ditch
+- ok   vocab 1598350 (N2) 手続き てつづき = procedure; process
+- ok   vocab 1320300 (N1) 室 しつ = room
+- ok   vocab 1397710 (N1) 訴え うったえ = lawsuit; complaint
+- ok   vocab 1361000 (N3) 心理 しんり = state of mind; mentality
+- ok   vocab 1516260 (N2) 崩す くずす = to destroy; to demolish
+- ok   vocab 1419530 (N1) 弾力 だんりょく = elasticity; flexibility
+- ok   vocab 1269130 (N4) 呉れる くれる = to give; to let (one) have
+- ok   vocab 1174720 (N2) 英和 えいわ = English-Japanese
+- ok   vocab 1213400 (N5) 甘い あまい = sweet-tasting; sweet
+- ok   vocab 1551210 (N1) 率いる ひきいる = to lead; to spearhead (a group)
+- ok   vocab 1385910 (N4) 折る おる = to break; to fracture
+- ok   vocab 1218920 (N2) 器具 きぐ = utensil; implement
+- ok   vocab 1267610 (N3) 虎 とら = tiger (Panthera tigris)
+- ok   vocab 1228170 (N1) 及ぶ およぶ = to reach; to amount to
+- ok   sentence 171597 今日は宿題が無い。… / I have no homework today.…
+- ok   sentence 234456 あすの朝まっさきにそれを片付けます。… / I'll do that first thing in the …
+- ok   sentence 225825 キャロルはレンタカーを運転しています。… / Carol is driving a rent-a-car.…
+- ok   sentence 211770 その会社は中国への進出を目指している。… / The company aims to branch out i…
+- ok   sentence 235945 １３日の金曜日は不吉な日だと言われている。… / It is said that Friday the 13th …
+- ok   sentence 77752 隣近所に対して見栄を張るのは人情ですよ。… / It's only natural to keep up wit…
+- ok   sentence 211301 その景色は言葉では表現できないほどだった。… / The scenery was beyond descripti…
+- ok   sentence 222368 この魚は安くてしかも栄養がある。… / This fish is inexpensive but nou…
+- ok   sentence 159842 私はその問題がわかっていない。裏と表の区別もつい… / I don't understand the problem; …
+- ok   sentence 140398 窓に灯がともっていた。… / There was a light burning in the…
