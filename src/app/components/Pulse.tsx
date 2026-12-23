@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 
+import { readAnkiSkip } from '@/app/study/anki'
 import { armReminder, setBadge } from '@/app/study/reminders'
 import { useSettings } from '@/app/study/settings'
 import { useDueCounts } from '@/app/study/useDueCounts'
@@ -16,13 +17,14 @@ export function Pulse() {
   useEffect(() => setBadge(due), [due])
   useEffect(
     () =>
-      armReminder(reminder, () =>
-        db.cards
+      armReminder(reminder, async () => {
+        const skip = new Set((await readAnkiSkip()).ids)
+        return db.cards
           .where('due')
           .belowOrEqual(Date.now())
-          .and((c) => c.state !== 'new' && !c.suspended)
-          .count(),
-      ),
+          .and((c) => c.state !== 'new' && !c.suspended && !skip.has(c.itemId))
+          .count()
+      }),
     [reminder],
   )
   return null

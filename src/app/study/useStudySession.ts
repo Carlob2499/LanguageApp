@@ -14,6 +14,7 @@ import {
 } from '@/engine/session'
 import type { Grade, StudyCard } from '@/engine/types'
 
+import { readAnkiSkip } from './anki'
 import { loadLibrary, type LevelLibrary } from './library'
 import { useSettings } from './settings'
 
@@ -89,7 +90,9 @@ export function useStudySession(): StudySession {
       try {
         const now = Date.now()
         const lib = await loadLibrary(settings.level, now, { kanaReady: settings.kanaReady })
-        const existing = await withReopen(() => db.cards.toArray())
+        const skip = new Set((await readAnkiSkip()).ids)
+        const stored = await withReopen(() => db.cards.toArray())
+        const existing = stored.filter((c) => !skip.has(c.itemId))
         const byKey = new Map(existing.map((c) => [c.key, c]))
         const saved = (await db.settings.get('session'))?.value as SavedSession | undefined
         let session: SessionState
@@ -102,13 +105,13 @@ export function useStudySession(): StudySession {
           const candidateByKey = new Map(lib.candidates.map((c) => [c.key, c]))
           const queue = saved.keys
             .map((k) => byKey.get(k) ?? candidateByKey.get(k))
-            .filter((c): c is StudyCard => Boolean(c))
+            .filter((c): c is StudyCard => c !== undefined && !skip.has(c.itemId))
           session = {
             ...createSession(queue, saved.startedAt),
             index: Math.min(saved.index, queue.length),
           }
         } else {
-          const candidates = lib.candidates.filter((c) => !byKey.has(c.key))
+          const candidates = lib.candidates.filter((c) => !byKey.has(c.key) && !skip.has(c.itemId))
           const queue = buildQueue({
             cards: existing,
             candidates,
