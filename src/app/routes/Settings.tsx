@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { AnkiImport } from '@/app/components/AnkiImport'
 import { Button } from '@/app/components/Button'
 import { Icon } from '@/app/components/Icon'
 import { SetAside } from '@/app/components/SetAside'
@@ -18,6 +19,23 @@ import { LEVELS } from '@/packs/ja/levels'
 import { loadIndex } from '@/packs/ja/loader'
 
 import styles from './Settings.module.css'
+
+/** Other people's material, linked only: none of it is bundled with the app. */
+const PRACTICE = [
+  [
+    'JLPT sample questions',
+    'https://www.jlpt.jp/e/samples/sampleindex.html',
+    'Official practice by level',
+  ],
+  ['Tadoku free books', 'https://tadoku.org/japanese/en/free-books-en/', 'Graded readers'],
+  ['Natively', 'https://learnnatively.com/', 'Books and shows rated by difficulty'],
+  [
+    'Quartet resources',
+    'https://quartet.japantimes.co.jp/en/resource/',
+    'Audio and word lists for the textbook',
+  ],
+  ['GENKI Self-study Room', 'https://genki3.japantimes.co.jp/en/student/', 'Beginner review'],
+] as const
 
 export function SettingsRoute() {
   const settings = useSettings((s) => s.settings)
@@ -245,6 +263,10 @@ export function SettingsRoute() {
         <SetAside />
       </Group>
 
+      <Group title="Already in Anki">
+        <AnkiImport />
+      </Group>
+
       <Group title="Sync between devices">
         <div className={styles.row}>
           <SyncPanel joinKey={joinKey} />
@@ -340,6 +362,18 @@ export function SettingsRoute() {
             )}
           </div>
         </Row>
+      </Group>
+
+      <Group title="More practice">
+        {PRACTICE.map(([name, url, what]) => (
+          <a key={url} href={url} target="_blank" rel="noreferrer" className={styles.link}>
+            <span>
+              {name}
+              <span className={styles.linkMeta}>{what}</span>
+            </span>
+            <Icon name="chevron" size={18} className={styles.linkChevron} />
+          </a>
+        ))}
       </Group>
 
       <Group title="About">

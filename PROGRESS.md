@@ -189,3 +189,8 @@ Two independent reviews ran against PLAN.md and the Definition of done (one on c
 - Interactive prototype of all 15 screens (phone and desktop) published as an artifact for design review.
 - Palette moved from brown lacquer to a flat indigo-black ink ground (paper theme: cool washi). All card, shell and vignette gradients removed; gold stays the one accent. Welcome screen rebuilt as one centred column with labelled Learned, Missed and Mended tiles. New Typing setting (Romaji by default) shows live kana while you type a reading and adds romaji beside revealed readings.
 - Placement rebuilt as an adaptive test of real multiple-choice questions (what a word means, how it is read) drawn from the level packs, with at most 20 questions and an early stop once the answer is clear. A Bayesian estimate over how many levels are mastered picks each next question; a level meter slides as the estimate moves. The test fills the screen on desktop. Word lists load per level on demand instead of all five up front. Count-up figures, staggered mosaic and heatmap, page-change rise, and onboarding sounds added. vercel.json no longer sets cleanUrls, which had made every deep link 404 in production.
+
+### 2026-12-23 — Anki skip list and practice links
+
+- Settings → Already in Anki: imports an Anki plain-text export and keeps matching vocabulary out of new cards, reviews, the due count and the reminder. Cards and history are untouched; clearing the list restores them.
+- Settings → More practice: external links only.

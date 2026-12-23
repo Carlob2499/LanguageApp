@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 
 import { db, localDay } from '@/db'
 
+import { readAnkiSkip } from './anki'
+
 export interface DueCounts {
   due: number
   learned: number
@@ -18,11 +20,12 @@ export function useDueCounts(): DueCounts | undefined {
   }, [])
   return useLiveQuery(async () => {
     const now = Date.now()
+    const skip = new Set((await readAnkiSkip()).ids)
     const [due, learned, today] = await Promise.all([
       db.cards
         .where('due')
         .belowOrEqual(now)
-        .and((c) => c.state !== 'new')
+        .and((c) => c.state !== 'new' && !skip.has(c.itemId))
         .count(),
       db.cards.count(),
       db.days.get(localDay(now)),
